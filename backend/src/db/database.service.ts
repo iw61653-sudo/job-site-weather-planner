@@ -19,6 +19,10 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
 
   constructor() {
     this.usePostgres = Boolean(process.env.DATABASE_URL?.trim());
+    const published = Boolean(process.env.CURSOR_APP_ID?.trim());
+    if (published && !this.usePostgres) {
+      throw new Error('DATABASE_URL is not set for the published app.');
+    }
   }
 
   async onModuleInit(): Promise<void> {

@@ -23,13 +23,14 @@ export async function createApp() {
   return app;
 }
 
-async function bootstrap() {
+export async function startApi() {
   const app = await createApp();
   await app.listen(apiPort());
+  return app;
 }
 
 if (require.main === module) {
-  void bootstrap();
+  void startApi();
 }
 
 function flattenErrors(errors: ValidationError[], prefix = ''): Record<string, string> {

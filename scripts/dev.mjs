@@ -14,8 +14,8 @@ const backend = spawn('npm', ['run', 'start:dev'], {
   },
 });
 
-const frontend = spawn('npm', ['run', 'dev'], {
-  cwd: join(root, 'frontend'),
+const frontend = spawn('npx', ['next', 'dev', '--port', '3000'], {
+  cwd: root,
   stdio: 'inherit',
   env: process.env,
 });

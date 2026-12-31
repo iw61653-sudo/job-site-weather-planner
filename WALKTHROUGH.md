@@ -10,9 +10,9 @@ The weather comes from Open-Meteo. The browser never talks to Open-Meteo. The Ne
 
 ## How a request moves through the app
 
-1. You open [http://localhost:3000](http://localhost:3000). Next.js serves the board page in `frontend/app/page.tsx`.
-2. The board, in `frontend/components/Board.tsx`, asks the API for the site list: `GET /api/sites`.
-3. Next.js forwards `/api/*` to the NestJS server on port 3001. That rewrite is in `frontend/next.config.ts`.
+1. You open [http://localhost:3000](http://localhost:3000). Next.js serves the board page in `app/page.tsx`.
+2. The board, in `components/Board.tsx`, asks the API for the site list: `GET /api/sites`.
+3. Next.js forwards `/api/*` to the NestJS server on port 3001. That rewrite is in `next.config.ts`.
 4. NestJS receives the request in `backend/src/sites/sites.controller.ts` and reads sites from SQLite through `backend/src/db/database.service.ts`.
 5. The board then asks for each site separately: `GET /api/sites/<id>/forecast`.
 6. `backend/src/weather/weather.service.ts` checks the saved forecast in the `forecast_cache` table.
@@ -21,9 +21,9 @@ The weather comes from Open-Meteo. The browser never talks to Open-Meteo. The Ne
    - If Open-Meteo is slow or down, the API returns the last saved forecast and marks it out of date. If nothing is saved, that one site says the forecast is missing. The other sites keep loading.
 7. The API turns the hourly forecast into a rating and sends the rating, the reason, and the hourly details back to the browser.
 
-Adding a site uses the same path in reverse. The form in `frontend/components/SiteForm.tsx` sends `POST /api/sites`. The server validates the body in `backend/src/sites/dto.ts` before anything is written.
+Adding a site uses the same path in reverse. The form in `components/SiteForm.tsx` sends `POST /api/sites`. The server validates the body in `backend/src/sites/dto.ts` before anything is written.
 
-Location search is `GET /api/geocode?q=...`. The API calls Open-Meteo’s geocoding service. The search box in `frontend/components/LocationSearch.tsx` ignores an older response if a newer search has already started.
+Location search is `GET /api/geocode?q=...`. The API calls Open-Meteo’s geocoding service. The search box in `components/LocationSearch.tsx` ignores an older response if a newer search has already started.
 
 ## Where the rating rules live
 
@@ -86,9 +86,9 @@ This is the larger small change. Do it in this order:
 2. Add its Caution and Stop rules in `backend/src/ratings/rate-day.ts`.
 3. Add a unit test in `backend/src/ratings/rate-day.spec.ts`.
 4. The create/edit validator in `backend/src/sites/dto.ts` already reads `WORK_TYPES`, so the server will accept the new value after step 1.
-5. Add the option to the form in `frontend/components/SiteForm.tsx`.
-6. Add the label in `WORK_TYPE_LABELS` in `frontend/lib/types.ts`.
-7. Add the filter option in `frontend/components/Board.tsx`.
+5. Add the option to the form in `components/SiteForm.tsx`.
+6. Add the label in `WORK_TYPE_LABELS` in `lib/types.ts`.
+7. Add the filter option in `components/Board.tsx`.
 
 If the interviewer only asks you to change a threshold, do change 1. It is the smallest and it shows that the rules are separate from the UI.
 
@@ -98,5 +98,5 @@ If the interviewer only asks you to change a threshold, do change 1. It is the s
 - `backend/src/weather/weather.service.ts` — cache, timeout fallback, and stale forecasts
 - `backend/src/weather/shape.ts` — response checks
 - `backend/src/sites/sites.controller.ts` — the API endpoints
-- `frontend/components/Board.tsx` — independent site loading and URL filters
-- `frontend/components/LocationSearch.tsx` — keyboard search and stale-response protection
+- `components/Board.tsx` — independent site loading and URL filters
+- `components/LocationSearch.tsx` — keyboard search and stale-response protection

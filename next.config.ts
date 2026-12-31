@@ -4,6 +4,9 @@ const apiOrigin = process.env.API_ORIGIN ?? 'http://127.0.0.1:3001';
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['127.0.0.1', 'localhost'],
+  turbopack: {
+    root: process.cwd(),
+  },
   async rewrites() {
     return [
       {

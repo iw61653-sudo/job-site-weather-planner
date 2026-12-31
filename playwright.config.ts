@@ -14,7 +14,7 @@ export default defineConfig({
   webServer: [
     {
       command: 'npm run start',
-      cwd: '../backend',
+      cwd: './backend',
       port: 3001,
       reuseExistingServer: false,
       env: {
@@ -27,7 +27,7 @@ export default defineConfig({
       },
     },
     {
-      command: 'npm run start',
+      command: 'npx next start --port 3000',
       cwd: '.',
       port: 3000,
       reuseExistingServer: false,

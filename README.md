@@ -35,8 +35,8 @@ You need Node.js 22.5 or newer. Node 24 is fine. SQLite comes from Node’s buil
 ```bash
 git clone <this-repo-url>
 cd <this-repo>
+npm install
 npm install --prefix backend
-npm install --prefix frontend
 npm run build
 npm start
 ```
@@ -46,8 +46,8 @@ Then open [http://localhost:3000](http://localhost:3000).
 For local development with reload:
 
 ```bash
+npm install
 npm install --prefix backend
-npm install --prefix frontend
 npm run dev
 ```
 
@@ -138,6 +138,6 @@ Next useful work:
 - `backend/src/weather` — Open-Meteo client, response checks, cache, and failure handling
 - `backend/src/sites` — job site create, edit, list, and delete
 - `backend/migrations` — SQL schema
-- `frontend` — board, site page, and add/edit form
+- `app`, `components`, and `lib` — board, site page, and add/edit form
 - `WALKTHROUGH.md` — plain-English guide for a live code walkthrough
 - `AI-NOTES.md` — how AI was used on this project
