@@ -6,9 +6,7 @@ These limits are made up for the take-home exercise. They are not safety guidanc
 
 ## Live demo
 
-Live demo: [https://weather-planner.apps.grok.bot](https://weather-planner.apps.grok.bot)
-
-The published demo is private, so it opens only after Grok Bot sign-in.
+The hosted demo at [https://weather-planner.apps.grok.bot](https://weather-planner.apps.grok.bot) is private and requires Grok Bot sign-in. Reviewers should run the app locally with the setup steps below. A demo can also be shared on request.
 
 Screenshots in this README were taken with `WEATHER_MODE=fake`. During development, this environment’s Open-Meteo forecast quota returned HTTP 429. The app still calls the real forecast API in normal runs, and a failed forecast is shown as missing or out of date.
 
