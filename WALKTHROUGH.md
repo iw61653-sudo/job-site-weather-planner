@@ -12,7 +12,7 @@ The weather comes from Open-Meteo. The browser never talks to Open-Meteo. The Ne
 
 1. You open [http://localhost:3000](http://localhost:3000). Next.js serves the board page in `app/page.tsx`.
 2. The board, in `components/Board.tsx`, asks the API for the site list: `GET /api/sites`.
-3. Next.js forwards `/api/*` to the NestJS server on port 3001. That rewrite is in `next.config.ts`.
+3. Next.js forwards `/api/*` to the NestJS server on port 3001. That rewrite is in `next.config.js`.
 4. NestJS receives the request in `backend/src/sites/sites.controller.ts` and reads sites from SQLite through `backend/src/db/database.service.ts`.
 5. The board then asks for each site separately: `GET /api/sites/<id>/forecast`.
 6. `backend/src/weather/weather.service.ts` checks the saved forecast in the `forecast_cache` table.

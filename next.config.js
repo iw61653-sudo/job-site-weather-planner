@@ -1,8 +1,7 @@
-import type { NextConfig } from 'next';
-
 const apiOrigin = process.env.API_ORIGIN ?? 'http://127.0.0.1:3001';
 
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   allowedDevOrigins: ['127.0.0.1', 'localhost'],
   outputFileTracingIncludes: {
     '/*': [
@@ -25,4 +24,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+module.exports = nextConfig;
