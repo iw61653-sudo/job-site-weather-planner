@@ -90,7 +90,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     const applied = new Set(
       (await this.allNow<{ name: string }>('SELECT name FROM schema_migrations')).map((row) => row.name),
     );
-    const migrationsDir = join(__dirname, '..', '..', 'migrations');
+    const migrationsDir = resolveMigrationsDir();
     const files = readdirSync(migrationsDir)
       .filter((file) => file.endsWith('.sql'))
       .sort();
@@ -139,6 +139,23 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     }
     return this.sqlite;
   }
+}
+
+function resolveMigrationsDir(): string {
+  const candidates = [
+    join(__dirname, '..', '..', 'migrations'),
+    join(process.cwd(), 'migrations'),
+    join(process.cwd(), 'backend', 'migrations'),
+  ];
+  for (const candidate of candidates) {
+    try {
+      readdirSync(candidate);
+      return candidate;
+    } catch {
+      // Try the next layout. Compiled, ts-jest, and hosted starts use different working directories.
+    }
+  }
+  throw new Error('Could not find the SQL migrations directory.');
 }
 
 function toPostgres(sql: string): string {

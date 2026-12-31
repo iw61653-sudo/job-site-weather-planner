@@ -1,0 +1,11 @@
+{
+  "name": "job-site-weather-planner",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix backend && npm run build --prefix frontend",
+    "start": "node scripts/start.mjs",
+    "test": "node scripts/test.mjs",
+    "lint": "npm run lint --prefix backend && npm run lint --prefix frontend"
+  }
+}
