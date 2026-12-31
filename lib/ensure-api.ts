@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import net from 'node:net';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 const apiPort = Number(process.env.API_PORT ?? '3001');
 
@@ -16,16 +16,39 @@ function portOpen(port: number): Promise<boolean> {
   });
 }
 
+function findBackendDir(): string {
+  const starts = [process.cwd()];
+  const candidates: string[] = [];
+  for (const start of starts) {
+    let current = start;
+    for (let i = 0; i < 6; i += 1) {
+      candidates.push(join(current, 'backend'));
+      const parent = dirname(current);
+      if (parent === current) {
+        break;
+      }
+      current = parent;
+    }
+  }
+
+  for (const candidate of candidates) {
+    if (existsSync(join(candidate, 'package.json')) && existsSync(join(candidate, 'migrations'))) {
+      return candidate;
+    }
+  }
+
+  throw new Error('Could not find the planner API folder.');
+}
+
 export async function ensureApi(): Promise<void> {
   if (await portOpen(apiPort)) {
     return;
   }
 
-  const root = process.cwd();
-  const backendDir = join(root, 'backend');
+  const backendDir = findBackendDir();
   if (!existsSync(join(backendDir, 'node_modules'))) {
     const install = spawnSync('npm', ['install', '--prefix', backendDir], {
-      cwd: root,
+      cwd: backendDir,
       stdio: 'inherit',
     });
     if (install.status !== 0) {
@@ -36,7 +59,7 @@ export async function ensureApi(): Promise<void> {
   const entry = join(backendDir, 'dist', 'main.js');
   if (!existsSync(entry)) {
     const build = spawnSync('npm', ['run', 'build', '--prefix', backendDir], {
-      cwd: root,
+      cwd: backendDir,
       stdio: 'inherit',
     });
     if (build.status !== 0) {
