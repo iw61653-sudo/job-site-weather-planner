@@ -10,4 +10,4 @@ This project was built with an AI coding agent, Grok Build, directed by Omar Lop
 
 The JSONL and Markdown files cover the first build pass through the start of the hosted-build fix. They include the working steps, not only the finished result.
 
-Passwords, API keys, access tokens, and personal information beyond Omar’s name have been left out. The app does not use API keys.
+Passwords, API keys, access tokens, and personal information beyond Omar’s name have been left out. The only email address in the JSONL is the machine commit identity `cursoragent@users.noreply.github.com`. The app does not use API keys.
